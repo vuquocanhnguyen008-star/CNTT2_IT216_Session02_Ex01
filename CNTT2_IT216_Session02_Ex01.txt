@@ -1,0 +1,33 @@
+# BÀI 1: DỰNG LƯỚI VÀ PHÂN CẤP MÀN HÌNH CHỌN LOẠI XE
+
+## KHU VỰC REPORT
+
+### Bước 1: Tính số đo
+* **Vùng nội dung ngang:** `375 - (16 * 2) = 343px`
+* **Chiều rộng 1 cột:** `(343 - (16 * 3)) / 4 = 73.75px` (làm tròn `74px` khi kẻ lưới)
+* **Bề rộng ô tên xe (2 cột):** `(73.75 * 2) + 16 = 163.5px` (hoặc `164px`)
+* **Bề rộng nút Đặt xe (4 cột):** `343px` (cao `48px`)
+* **Tổng chiều cao 3 hàng:** `(56 * 3) + (8 * 2) = 184px`
+
+### Bước 3: Kiểm phân cấp thị giác
+* **Kích thước:** Tên xe (`16px` SemiBold) và Giá (`16px` Bold) lớn hơn thời gian chờ (`12px` Regular) để ưu tiên thông tin quan trọng; nút Đặt xe cao `48px` dễ bấm.
+* **Độ tương phản:** Nút Đặt xe dùng nền xanh `#10B981` và chữ đậm `#0F172A` nổi bật hẳn ở đáy màn hình; thẻ đang chọn có viền đậm tách biệt khỏi nền.
+* **Khoảng trắng:** Lề hai bên `16px`, rãnh cột `16px` và khoảng cách giữa các hàng `8px` giúp các thẻ tách bạch, không bị dính vào nhau.
+* **Vị trí:** Danh sách xe xếp theo trục dọc dễ so sánh, nút Đặt xe cố định ở đáy màn hình đúng tầm ngón tay cái và không bị chìm giữa danh sách.
+* **Trật tự quét F-Pattern:** (1) Đọc hàng đầu tiên (`Bike`) → (2) Trượt mắt dọc mép trái qua `Car 4 chỗ`, `Car 7 chỗ` → (3) Liếc sang cột phải để so sánh giá → (4) Dừng lại ở nút `Đặt xe` dưới đáy.
+
+### Bước 4: Thử với ứng dụng của bạn (App đặt đồ ăn - Chọn món)
+* **Mình đã áp dụng ở đâu (1):** Chia danh sách món ăn theo lưới 4 cột (2 cột tên món, 1 cột thời gian chuẩn bị, 1 cột giá tiền) với chiều cao mỗi hàng `56px` và cách nhau `8px` (tổng chiều cao 3 hàng `184px`).
+* **Mình đã áp dụng ở đâu (2):** Làm nổi bật món đang chọn bằng viền đậm kèm chữ "Đã chọn", đồng thời đặt nút "Đặt món" rộng 4 cột, cao `48px` ở đáy màn hình.
+
+---
+
+## KHU VỰC DESIGN (Thông số dựng trên FigJam)
+* **Khung màn hình:** Hình chữ nhật `375 x 812px`.
+* **Hệ lưới:** Kẻ 4 dải chữ nhật mờ dọc khung (lề trái/phải `16px`, khoảng cách giữa các dải `16px`).
+* **Danh sách 3 hàng (cao `56px`/hàng, cách nhau `8px`):**
+  * **Hàng 1:** `Bike` (2 cột, `16px` SemiBold) | `3 phút` (1 cột, `12px` Regular) | `18.000đ` (1 cột, `16px` Bold, căn thẳng cột phải).
+  * **Hàng 2 (Trạng thái Selected):** `Car 4 chỗ` | `5 phút` | `25.200đ` — *Ghi chú: Đóng khung viền đậm + thêm icon dấu tick hoặc nhãn "Đã chọn"*.
+  * **Hàng 3:** `Car 7 chỗ` | `7 phút` | `31.200đ`.
+* **Nút hành động (dưới đáy):** Hình chữ nhật rộng `343px` (4 cột), cao `48px`, nền `#10B981`, chữ `Đặt xe` màu `#0F172A`.
+* **Ví dụ app thực tế:** Dựng thêm 1 khung danh sách 3 món ăn tương tự bên cạnh (cao `56px`/hàng, cách `8px`, tổng cao `184px`).
